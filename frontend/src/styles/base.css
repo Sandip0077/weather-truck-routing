@@ -1,0 +1,108 @@
+:root {
+  font-family: Manrope, sans-serif;
+  color: #14213d;
+  background: #f5f3ee;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+.app-loader {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #f5f3ee;
+}
+.app {
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+.map {
+  position: absolute;
+  inset: 0;
+  background: #dbe5e1;
+}
+.maplibregl-ctrl-bottom-right {
+  bottom: 184px;
+  right: 20px;
+}
+.maplibregl-ctrl-group {
+  border: 1px solid #e4e0d6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px rgba(20, 33, 61, 0.12) !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl button {
+  width: 34px !important;
+  height: 34px !important;
+}
+.weather-popup {
+  font: 12px/1.55 Manrope;
+  color: #14213d;
+  min-width: 175px;
+}
+.weather-popup b {
+  font-weight: 700;
+}
+.map-title {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: 474px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid rgba(228, 224, 214, 0.9);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(20, 33, 61, 0.08);
+  font-size: 12px;
+  line-height: 1.15;
+  backdrop-filter: blur(10px);
+}
+.map-title-mark {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  color: white;
+  border-radius: 8px;
+  background: #14213d;
+  font: 500 10px "IBM Plex Mono";
+}
+.map-title b,
+.map-title small {
+  display: block;
+}
+.map-title small {
+  margin-top: 2px;
+  color: #5b6577;
+  font-size: 10px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

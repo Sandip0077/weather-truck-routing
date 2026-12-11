@@ -1,0 +1,222 @@
+.panel {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: min(438px, calc(100vw - 32px));
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid #e4e0d6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(20, 33, 61, 0.06),
+    0 20px 48px -16px rgba(20, 33, 61, 0.22);
+  scrollbar-width: thin;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.eyebrow,
+.section-label {
+  display: block;
+  color: #5b6577;
+  font: 500 10px "IBM Plex Mono";
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.panel h1 {
+  max-width: 280px;
+  margin: 4px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.live-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #137566;
+  background: #e7f5f1;
+  font-size: 10px;
+  font-weight: 700;
+}
+.live-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0e8c7f;
+}
+.form-grid,
+.trip-section {
+  display: grid;
+  gap: 12px;
+}
+.trip-section {
+  padding-top: 13px;
+  border-top: 1px solid #edeae2;
+}
+.trip-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  color: #41506a;
+  font-size: 11px;
+  font-weight: 700;
+}
+.place-field,
+.input-suffix {
+  position: relative;
+}
+.field input,
+.field select {
+  width: 100%;
+  height: 43px;
+  border: 1px solid #dad7cf;
+  border-radius: 11px;
+  padding: 0 11px;
+  color: #14213d;
+  background: #fcfbf8;
+  font-size: 13px;
+  outline: none;
+}
+.field input:focus,
+.field select:focus {
+  border-color: #0f5fd7;
+  box-shadow: 0 0 0 3px rgba(15, 95, 215, 0.13);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.16fr 0.84fr;
+  gap: 10px;
+}
+.input-suffix input {
+  padding-right: 31px;
+}
+.input-suffix b {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  color: #5b6577;
+  font: 500 10px "IBM Plex Mono";
+}
+.suggestions {
+  position: absolute;
+  z-index: 10;
+  top: 64px;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid #dad7cf;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(20, 33, 61, 0.15);
+}
+.suggestions button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  color: #14213d;
+  background: #fff;
+  text-align: left;
+  font-size: 12px;
+}
+.suggestions button:hover {
+  background: #f5f3ee;
+}
+.analyze {
+  width: 100%;
+  height: 46px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: #0f5fd7;
+  box-shadow: 0 7px 14px rgba(15, 95, 215, 0.22);
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease;
+}
+.analyze:hover {
+  background: #0b52bd;
+  transform: translateY(-1px);
+}
+.analyze:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.analyze:focus-visible,
+.route-card:focus-visible,
+.play-button:focus-visible,
+.heat-toggle:focus-visible {
+  outline: 3px solid rgba(15, 95, 215, 0.35);
+  outline-offset: 2px;
+}
+.empty-state {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid #edeae2;
+  color: #5b6577;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.empty-state b {
+  color: #14213d;
+  font-size: 12px;
+}
+.loading-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: #5b6577;
+  font-size: 12px;
+}
+.loading-state i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #d8e4f7;
+  border-top-color: #0f5fd7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.state {
+  margin: 15px 0 0;
+  color: #5b6577;
+  font-size: 12px;
+}
+.error,
+.blocked-message {
+  color: #b63030;
+}
+@media (max-width: 650px) {
+  .panel {
+    top: 8px;
+    right: 8px;
+    bottom: auto;
+    left: 8px;
+    width: auto;
+    max-height: 61dvh;
+    padding: 16px;
+  }
+  .panel h1 {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,238 @@
+.forecast-panel {
+  position: absolute;
+  z-index: 6;
+  right: 22px;
+  bottom: 20px;
+  left: 474px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 76px;
+  padding: 12px 15px;
+  border: 1px solid #e4e0d6;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 34px rgba(20, 33, 61, 0.15);
+  backdrop-filter: blur(14px);
+}
+.forecast-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 205px;
+}
+.forecast-copy strong {
+  font-size: 12px;
+}
+.forecast-copy small {
+  color: #5b6577;
+  font-size: 10px;
+}
+.forecast-controls {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  max-width: 570px;
+}
+.play-button {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d8d5cc;
+  border-radius: 9px;
+  color: #14213d;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.forecast-slider {
+  flex: 1;
+  min-width: 150px;
+}
+.forecast-slider div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  font-size: 10px;
+}
+.forecast-slider input {
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  accent-color: #0f5fd7;
+}
+.heat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #d8d5cc;
+  border-radius: 9px;
+  color: #5b6577;
+  background: #fff;
+  font-size: 11px;
+}
+.heat-toggle i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a5acb8;
+}
+.heat-toggle.on {
+  color: #0f5fd7;
+  border-color: #a8c5f2;
+  background: #f3f7fd;
+}
+.heat-toggle.on i {
+  background: #0f5fd7;
+}
+.detail-fab {
+  position: absolute;
+  z-index: 6;
+  top: 80px;
+  right: 20px;
+  height: 37px;
+  padding: 0 12px;
+  border: 1px solid #d7d3ca;
+  border-radius: 10px;
+  color: #14213d;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 33, 61, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+}
+.drawer {
+  position: absolute;
+  z-index: 8;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(395px, calc(100vw - 32px));
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #e4e0d6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 48px -16px rgba(20, 33, 61, 0.24);
+}
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.drawer h2 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.close-button {
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid #d8d5cc;
+  border-radius: 8px;
+  color: #5b6577;
+  background: #fff;
+  font-size: 10px;
+}
+.drawer-route-summary {
+  display: flex;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f5f3ee;
+  color: #3d4960;
+  font: 500 11px "IBM Plex Mono";
+}
+.checkpoint {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 9px;
+  padding: 12px 0;
+  border-top: 1px solid #eeeae2;
+}
+.checkpoint-pin {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 8px;
+  color: white;
+  font: 500 9px "IBM Plex Mono";
+}
+.checkpoint .level {
+  display: inline;
+  font-size: 10px;
+  font-weight: 700;
+}
+.checkpoint-time {
+  margin-left: 7px;
+  color: #697386;
+  font: 10px "IBM Plex Mono";
+}
+.checkpoint p {
+  margin: 4px 0 0;
+  color: #536075;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.driver-factor {
+  align-self: start;
+  color: #5b6577;
+  font: 9px "IBM Plex Mono";
+  text-align: right;
+}
+.load-callout {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  color: #9d2727;
+  background: #faeeee;
+  font-size: 9px;
+  font-weight: 700;
+}
+@media (max-width: 950px) {
+  .map-title {
+    left: auto;
+    right: 18px;
+  }
+  .forecast-panel {
+    right: 16px;
+    left: 16px;
+  }
+  .forecast-copy {
+    display: none;
+  }
+  .forecast-controls {
+    max-width: none;
+  }
+}
+@media (max-width: 650px) {
+  .map-title {
+    display: none;
+  }
+  .forecast-panel {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    min-height: 58px;
+    padding: 9px;
+  }
+  .detail-fab {
+    top: auto;
+    right: 10px;
+    bottom: 78px;
+  }
+  .drawer {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+  }
+  .forecast-slider {
+    min-width: 90px;
+  }
+}
