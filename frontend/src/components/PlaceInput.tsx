@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { geocode } from "../api";
@@ -13,6 +13,7 @@ type PlaceInputProps = {
 export function PlaceInput({ label, value, onChange }: PlaceInputProps) {
   const [query, setQuery] = useState(value?.label ?? "");
   const [isOpen, setIsOpen] = useState(false);
+  const inputId = useId();
   const geocoding = useQuery({
     queryKey: ["geocode", query],
     queryFn: ({ signal }) => geocode(query, signal),
@@ -21,9 +22,10 @@ export function PlaceInput({ label, value, onChange }: PlaceInputProps) {
   });
 
   return (
-    <label className="field place-field">
-      <span>{label}</span>
+    <div className="field place-field">
+      <label htmlFor={inputId}>{label}</label>
       <input
+        id={inputId}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -33,6 +35,11 @@ export function PlaceInput({ label, value, onChange }: PlaceInputProps) {
         placeholder="Search a US city or address"
         autoComplete="off"
       />
+      {isOpen && geocoding.isError && (
+        <p className="location-error" role="alert">
+          {geocoding.error.message}
+        </p>
+      )}
       {isOpen && geocoding.data && (
         <div className="suggestions" role="listbox">
           {geocoding.data.results.map((place) => (
@@ -40,7 +47,7 @@ export function PlaceInput({ label, value, onChange }: PlaceInputProps) {
               type="button"
               key={place.label}
               role="option"
-              onMouseDown={() => {
+              onClick={() => {
                 onChange(place);
                 setQuery(place.label);
                 setIsOpen(false);
@@ -51,6 +58,6 @@ export function PlaceInput({ label, value, onChange }: PlaceInputProps) {
           ))}
         </div>
       )}
-    </label>
+    </div>
   );
 }

@@ -42,10 +42,15 @@ CACHES = {
 USE_TZ = True
 TIME_ZONE = "UTC"
 STATIC_URL = "/static/"
-CORS_ALLOW_ALL_ORIGINS = os.getenv("CORS_ALLOW_ALL_ORIGINS", "false").lower() == "true"
 CORS_ALLOWED_ORIGINS = comma_separated_env(
     "CORS_ALLOWED_ORIGINS", "http://localhost:5173"
 )
+CORS_ALLOW_ALL_ORIGINS = (
+    os.getenv("CORS_ALLOW_ALL_ORIGINS", "false").lower() == "true"
+    or "*" in CORS_ALLOWED_ORIGINS
+)
+if CORS_ALLOW_ALL_ORIGINS:
+    CORS_ALLOWED_ORIGINS = []
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     # This public assessment API has no user/session authentication. Explicitly

@@ -136,6 +136,16 @@
 .suggestions button:hover {
   background: #f5f3ee;
 }
+.location-error {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #f0c8c8;
+  border-radius: 11px;
+  color: #b63030;
+  background: #fff6f6;
+  font-size: 11px;
+  line-height: 1.4;
+}
 .analyze {
   width: 100%;
   height: 46px;

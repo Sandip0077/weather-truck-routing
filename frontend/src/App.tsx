@@ -30,6 +30,7 @@ export default function App() {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [locationError, setLocationError] = useState(false);
   const mapControls = useRef<MapControls>();
   const analysisRequest = useRef<AbortController>();
   const routeAnalysis = useMutation({
@@ -60,7 +61,11 @@ export default function App() {
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!origin || !destination) return;
+    if (!origin || !destination) {
+      setLocationError(true);
+      return;
+    }
+    setLocationError(false);
     analysisRequest.current?.abort();
     const controller = new AbortController();
     analysisRequest.current = controller;
@@ -163,6 +168,11 @@ export default function App() {
               : "Compare safe routes"}
           </button>
         </form>
+        {locationError && (
+          <p className="state error">
+            Choose an origin and destination from the location results.
+          </p>
+        )}
         {!analysis && !routeAnalysis.isPending && (
           <div className="empty-state">
             <b>Three routes. One clear recommendation.</b>
