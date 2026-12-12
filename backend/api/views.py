@@ -17,7 +17,7 @@ def error(message: str, code: str, http_status: int):
     return Response({"error": {"code": code, "message": message}}, status=http_status)
 
 
-@api_view(["GET"])
+@api_view(["GET", "HEAD"])
 def health(request):
     return Response({"status": "ok"})
 
