@@ -1,14 +1,14 @@
 # Weather-Aware Truck Routing
 
-This app compares three truck routes using forecast weather at each truck ETA. It ranks routes by safety before travel time. Live demo: not deployed. Loom: not recorded. Screenshot: not included.
+Weather-Aware Truck Routing compares three truck routes against forecast weather at each truck ETA and recommends the safest option before the fastest one. [Live demo](https://weather-truck-routing1.netlify.app/) · [Backend API](https://weather-truck-routing-9av8.onrender.com/api/health) · Loom walkthrough: pending recording · Screenshot: pending capture.
 
 ## How it works
 
-1. Mapbox Directions returns three routes. A deterministic local fallback is used without a Mapbox token.
-2. The backend places checkpoints at the selected interval and calculates a truck-adjusted ETA for each one.
-3. Open-Meteo weather is sampled at each checkpoint ETA and interpolated between hourly values.
-4. Wind, rain, snow, and load weight produce a risk level from Low to No Travel.
-5. Routes are ranked and the UI shows the recommendation, route risk, checkpoints, and a 48-hour corridor heatmap.
+1. Mapbox Directions returns three routes. A deterministic fallback supports local development without a token.
+2. The backend adds origin, destination, and interval checkpoints, then calculates a truck-adjusted ETA for each checkpoint.
+3. Open-Meteo weather is sampled and interpolated at each checkpoint ETA.
+4. Wind, rain, snow, and load weight produce a checkpoint risk from Low to No Travel.
+5. Routes are ranked by risk and duration. The API returns the recommendation, route details, and a 48-hour corridor heatmap.
 
 ## Risk rules
 
@@ -18,41 +18,45 @@ This app compares three truck routes using forecast weather at each truck ETA. I
 | Rain in/hr | <0.10 | 0.10–<0.25 | 0.25–<0.50 | 0.50–1.00 | >1.00 |
 | Snow in/hr | <0.5 | 0.5–<1.0 | 1.0–<2.0 | 2.0–3.0 | >3.0 |
 
-- Wind ≥55 mph is No Travel for every load.
-- Wind 45–<55 mph with a load over 30,000 lb is No Travel.
-- Wind 35–<45 mph with a load over 40,000 lb is at least Severe.
+- Wind at or above 55 mph is No Travel for every load.
+- Wind from 45 to under 55 mph with load over 30,000 lb is No Travel.
+- Wind from 35 to under 45 mph with load over 40,000 lb is at least Severe.
 
 ## Recommendation logic
 
-Routes with any No Travel mileage rank last. The remaining order is: fewest Severe miles, fewest High miles, lowest mile-weighted average risk, then shortest duration. Severe and High mileage within 3 miles and average risk within 0.05 are treated as ties.
+Routes with No Travel mileage rank last. Remaining routes rank by fewest Severe miles, fewest High miles, lowest mile-weighted average risk, then shortest duration. Severe and High mileage within 3 miles, and average risk within 0.05, are ties that fall through to the next criterion.
 
 ## Assumptions and decisions
 
-- Boundaries follow the table exactly: rain and snow include their upper Severe boundary; wind does not.
-- A truck speed factor of 0.9 adjusts passenger-car route durations.
-- `wind_speed_10m` drives risk. Gusts are shown but do not drive classification.
-- Departures and ETAs outside Open-Meteo's forecast horizon return HTTP 400.
-- Heatmap scores use the same risk engine and load weight as route checkpoints. They are cached by coordinate rounded to 0.1° and forecast hour.
+- Checkpoints include both endpoints and occur every 10, 25, or 50 miles.
+- A 0.9 truck speed factor adjusts routing durations.
+- `wind_speed_10m` drives risk. Gusts are displayed only.
+- Departures and checkpoint ETAs outside the Open-Meteo forecast horizon return HTTP 400.
+- Heatmap points use the same risk engine and load weight as checkpoints. Each point contains 49 hourly scores for the next 48 hours.
 
 ## Architecture
 
 ```text
 backend/
-  api/        HTTP validation, geocoding, analysis orchestration
-  risk/       Threshold config, pure risk functions, aggregation, ranking
-  routing/    Geometry, ETA calculation, Mapbox and fallback route providers
-  weather/    Open-Meteo batching, retry, cache, interpolation
-  tests/      Risk and recommendation tests
+  api/        Request validation, geocoding, HTTP responses, analysis orchestration
+  risk/       Threshold config, pure risk calculation, aggregation, recommendation
+  routing/    Route providers, geometry, checkpoint interpolation, ETA calculation
+  weather/    Open-Meteo client, batching, cache, retry, interpolation
+  tests/      Risk boundary and recommendation tests
 frontend/src/
-  components/ Form fields, route cards, forecast controls, checkpoint drawer
-  MapCanvas   MapLibre sources and layers
-  App         Screen state and API coordination
+  components/ Location input, route cards, timeline, checkpoint drawer
+  MapCanvas   MapLibre sources, layers, controls, and map updates
+  App         Form state and API coordination
 ```
 
 ## Run locally
 
+Create environment files from the examples. Set `MAPBOX_TOKEN` in the root `.env` for live US geocoding and road routes. Without it, the local fallback is used.
+
 ```bash
 cp .env.example .env
+cp frontend/.env.example frontend/.env
+
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -68,7 +72,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`. Set `MAPBOX_TOKEN` in `.env` for live US geocoding and road routes. The fallback is for local development only.
+Open `http://localhost:5173`.
 
 ## Tests
 
@@ -76,10 +80,10 @@ Open `http://localhost:5173`. Set `MAPBOX_TOKEN` in `.env` for live US geocoding
 make test
 ```
 
-## Limitations and next steps
+## Limitations and what I'd do next
 
-- The public Open-Meteo endpoint can rate-limit large analyses; production needs a paid weather provider or a shared cache.
-- The fallback routes are corridor approximations, not road-legal truck routes.
-- The app has no truck restrictions, road closures, or traffic-aware ETAs.
-- Deploy with Redis for cache/rate limiting and production map tiles.
-- Add a hosted URL, Loom walkthrough, and product screenshot before submission.
+- Open-Meteo can rate-limit large analyses. Production should use Redis and a weather provider with an SLA.
+- The fallback route generator is not road-legal navigation.
+- Truck restrictions, road closures, traffic, rest stops, and driver breaks are not modeled.
+- A production release should use truck-specific routing and persisted analysis history.
+- Add the Loom link and a hosted screenshot before final submission.
